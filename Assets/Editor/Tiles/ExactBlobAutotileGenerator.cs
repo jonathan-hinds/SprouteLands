@@ -21,10 +21,38 @@ public static class ExactBlobAutotileGenerator
     {
         new TileTarget(
             "Assets/Tiles/GrassGroundRuleTile.asset",
-            "Assets/Sprites/Tiles/Gradd Ground/Grass_Tile_layers2.png"),
+            "Assets/Sprites/Tiles/Gradd Ground/Grass_Tile_layers2.png",
+            new[]
+            {
+                new Vector2Int(1, 1),
+                new Vector2Int(0, 5),
+                new Vector2Int(1, 5),
+                new Vector2Int(2, 5),
+                new Vector2Int(3, 5),
+                new Vector2Int(4, 5),
+                new Vector2Int(0, 6),
+                new Vector2Int(1, 6),
+                new Vector2Int(2, 6),
+                new Vector2Int(3, 6),
+                new Vector2Int(4, 6),
+            }),
         new TileTarget(
             "Assets/Tiles/SoilGroundRuleTile.asset",
-            "Assets/Sprites/Tiles/Dirt Ground/Soil_Ground_HiIls_Tiles.png"),
+            "Assets/Sprites/Tiles/Dirt Ground/Soil_Ground_HiIls_Tiles.png",
+            new[]
+            {
+                new Vector2Int(1, 1),
+                new Vector2Int(0, 5),
+                new Vector2Int(1, 5),
+                new Vector2Int(2, 5),
+                new Vector2Int(3, 5),
+                new Vector2Int(4, 5),
+                new Vector2Int(0, 6),
+                new Vector2Int(1, 6),
+                new Vector2Int(2, 6),
+                new Vector2Int(3, 6),
+                new Vector2Int(4, 6),
+            }),
     };
 
     [MenuItem("Tools/Tilemap/Regenerate Exact Blob Tiles")]
@@ -77,12 +105,34 @@ public static class ExactBlobAutotileGenerator
             entries[i] = new ExactBlobAutotile.MaskSpriteEntry
             {
                 mask = cell.Mask,
-                sprite = sprite,
+                sprites = cell.Mask == 255
+                    ? LoadVariationSprites(sprites, target.FillVariationCoordinates)
+                    : new[] { sprite },
             };
         }
 
         tile.SetMaskSprites(entries, Tile.ColliderType.None);
         EditorUtility.SetDirty(tile);
+    }
+
+    private static Sprite[] LoadVariationSprites(
+        Dictionary<(int column, int row), Sprite> sprites,
+        IReadOnlyList<Vector2Int> coordinates)
+    {
+        var variations = new Sprite[coordinates.Count];
+        for (var i = 0; i < coordinates.Count; i++)
+        {
+            var coordinate = coordinates[i];
+            if (!sprites.TryGetValue((coordinate.x, coordinate.y), out var sprite))
+            {
+                throw new InvalidDataException(
+                    $"Missing fill variation sprite at column {coordinate.x}, row {coordinate.y}.");
+            }
+
+            variations[i] = sprite;
+        }
+
+        return variations;
     }
 
     private static Dictionary<(int column, int row), Sprite> LoadSpriteGrid(string spriteSheetPath)
@@ -338,14 +388,19 @@ public static class ExactBlobAutotileGenerator
 
     private readonly struct TileTarget
     {
-        public TileTarget(string assetPath, string spriteSheetPath)
+        public TileTarget(
+            string assetPath,
+            string spriteSheetPath,
+            IReadOnlyList<Vector2Int> fillVariationCoordinates)
         {
             AssetPath = assetPath;
             SpriteSheetPath = spriteSheetPath;
+            FillVariationCoordinates = fillVariationCoordinates;
         }
 
         public string AssetPath { get; }
         public string SpriteSheetPath { get; }
+        public IReadOnlyList<Vector2Int> FillVariationCoordinates { get; }
     }
 
     private readonly struct ReferenceCell

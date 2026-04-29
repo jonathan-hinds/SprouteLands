@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb303ae21e8db1a4e8639302820a6a20, type: 3}
+  m_Name: Foliage_04
+  m_EditorClassIdentifier: 
+  sprite: {fileID: -5972075779878119829, guid: 94c55fd9b4032ea40a36d0bff4db4b10, type: 3}
+  color: {r: 1, g: 1, b: 1, a: 1}
+  skewAmplitude: 0.1
+  scaleAmplitude: 0.018
+  frequency: 0.28
+  phaseOffset: 0.548

@@ -13,16 +13,18 @@ public sealed class ExactBlobAutotile : TileBase
         public int mask;
 
         public Sprite sprite;
+        public Sprite[] sprites;
     }
 
     [SerializeField] private Tile.ColliderType m_ColliderType = Tile.ColliderType.None;
     [SerializeField] private MaskSpriteEntry[] m_MaskSprites = Array.Empty<MaskSpriteEntry>();
 
-    [NonSerialized] private Dictionary<int, Sprite> m_Lookup;
+    [NonSerialized] private Dictionary<int, Sprite[]> m_Lookup;
 
     public override void GetTileData(Vector3Int position, ITilemap tilemap, ref TileData tileData)
     {
-        var sprite = GetSpriteForMask(BuildMask(position, tilemap));
+        var mask = BuildMask(position, tilemap);
+        var sprite = GetSpriteForMask(mask, position);
 
         tileData.sprite = sprite;
         tileData.gameObject = null;
@@ -48,11 +50,21 @@ public sealed class ExactBlobAutotile : TileBase
         m_Lookup = null;
     }
 
-    private Sprite GetSpriteForMask(int mask)
+    private Sprite GetSpriteForMask(int mask, Vector3Int position)
     {
         EnsureLookup();
-        m_Lookup.TryGetValue(mask, out var sprite);
-        return sprite;
+        if (!m_Lookup.TryGetValue(mask, out var sprites) || sprites == null || sprites.Length == 0)
+        {
+            return null;
+        }
+
+        if (sprites.Length == 1)
+        {
+            return sprites[0];
+        }
+
+        var index = GetDeterministicVariationIndex(position, mask, sprites.Length);
+        return sprites[index];
     }
 
     private void EnsureLookup()
@@ -62,7 +74,7 @@ public sealed class ExactBlobAutotile : TileBase
             return;
         }
 
-        m_Lookup = new Dictionary<int, Sprite>(m_MaskSprites?.Length ?? 0);
+        m_Lookup = new Dictionary<int, Sprite[]>(m_MaskSprites?.Length ?? 0);
         if (m_MaskSprites == null)
         {
             return;
@@ -70,12 +82,44 @@ public sealed class ExactBlobAutotile : TileBase
 
         foreach (var entry in m_MaskSprites)
         {
-            if (entry.sprite == null)
+            var sourceSprites = entry.sprites != null && entry.sprites.Length > 0
+                ? entry.sprites
+                : entry.sprite != null
+                    ? new[] { entry.sprite }
+                    : Array.Empty<Sprite>();
+
+            if (sourceSprites.Length == 0)
             {
                 continue;
             }
 
-            m_Lookup[entry.mask & 0xFF] = entry.sprite;
+            var filteredSprites = new List<Sprite>(sourceSprites.Length);
+            foreach (var sprite in sourceSprites)
+            {
+                if (sprite != null)
+                {
+                    filteredSprites.Add(sprite);
+                }
+            }
+
+            if (filteredSprites.Count == 0)
+            {
+                continue;
+            }
+
+            m_Lookup[entry.mask & 0xFF] = filteredSprites.ToArray();
+        }
+    }
+
+    private static int GetDeterministicVariationIndex(Vector3Int position, int mask, int variationCount)
+    {
+        unchecked
+        {
+            var hash = (uint)(position.x * 73856093)
+                ^ (uint)(position.y * 19349663)
+                ^ (uint)(position.z * 83492791)
+                ^ (uint)(mask * 2654435761);
+            return (int)(hash % (uint)variationCount);
         }
     }
 

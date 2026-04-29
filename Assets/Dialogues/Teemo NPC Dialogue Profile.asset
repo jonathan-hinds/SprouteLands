@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b6f2eeb526a7d8a47b925e248d681093, type: 3}
+  m_Name: Teemo NPC Dialogue Profile
+  m_EditorClassIdentifier: 
+  content:
+    displayName: Teemo
+    repeatMode: 1
+    initialLines:
+    - Captain on deck! I keep this path clear, mostly by looking very official.
+    - If you see the grass moving, that was definitely the wind and not me practicing
+      stealth.
+    - Come back any time. I will have an equally important update ready.
+    repeatLines:
+    - Still on watch. Still very official.
+    portraitFrames:
+    - {fileID: 1970480298365343531, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+    - {fileID: -7994135617060442103, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+    - {fileID: -5112534357843503084, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+    - {fileID: -3342098438314829213, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+    - {fileID: 843163274164494198, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+    - {fileID: -1477466772274067586, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+    - {fileID: -9023013975261392003, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+    - {fileID: 8440026112536140915, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+    - {fileID: 1869672424719168596, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+    - {fileID: 8538696522051917583, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+    - {fileID: 1837595201209852391, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+    - {fileID: -5561910804362070636, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+    - {fileID: -3898962362876669079, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+    - {fileID: 461727424417305925, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+    - {fileID: -3705984622527589167, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+    - {fileID: 1047676403399030260, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+    - {fileID: 9211531376593056725, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+    - {fileID: 7754314100072846313, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+    - {fileID: -5433717645434280486, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+    - {fileID: 7373037484854614341, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+    - {fileID: 320432923443690101, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
