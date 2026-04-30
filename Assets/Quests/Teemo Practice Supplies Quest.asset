@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 579ef87ae5104e019ed109df13a3e31e, type: 3}
+  m_Name: Teemo Practice Supplies Quest
+  m_EditorClassIdentifier: 
+  questId: teemo_practice_supplies
+  title: Practice Supplies
+  description: Teemo needs a bundle of leaves for his patrol drills.
+  offerLines:
+  - I need a bundle of leaves for a very official training exercise.
+  - Clear a weed with your hoe and bring me the leaves if you find any.
+  acceptedLines:
+  - Outstanding. One bundle of leaves, then back to me.
+  declinedLines:
+  - No problem. The weeds will continue being suspicious without us.
+  inProgressLines:
+  - Still looking for those leaves? Try clearing the weeds nearby.
+  readyToTurnInLines:
+  - Perfect. Those leaves look extremely practice-ready.
+  completedLines:
+  - Quest complete. Field readiness officially improved.
+  turnInNpcId: Teemo
+  showAcceptedCueOnQuestGiver: 1
+  objectives:
+  - {fileID: 11400000, guid: ec1ecf3b5cb849dea0d0fd965e8cd9c1, type: 2}

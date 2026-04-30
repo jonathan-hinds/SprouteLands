@@ -137,12 +137,12 @@ TextureImporter:
       name: player_walk_right_0
       rect:
         serializedVersion: 2
-        x: 18
-        y: 15
-        width: 12
-        height: 18
+        x: 0
+        y: 0
+        width: 48
+        height: 48
       alignment: 9
-      pivot: {x: 0.5, y: 0.083333336}
+      pivot: {x: 0.5, y: 0.34375}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -159,12 +159,12 @@ TextureImporter:
       name: player_walk_right_1
       rect:
         serializedVersion: 2
-        x: 66
-        y: 15
-        width: 12
-        height: 19
+        x: 48
+        y: 0
+        width: 48
+        height: 48
       alignment: 9
-      pivot: {x: 0.5, y: 0.078947365}
+      pivot: {x: 0.5, y: 0.34375}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +181,12 @@ TextureImporter:
       name: player_walk_right_2
       rect:
         serializedVersion: 2
-        x: 114
-        y: 15
-        width: 12
-        height: 18
+        x: 96
+        y: 0
+        width: 48
+        height: 48
       alignment: 9
-      pivot: {x: 0.5, y: 0.083333336}
+      pivot: {x: 0.5, y: 0.34375}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +203,12 @@ TextureImporter:
       name: player_walk_right_3
       rect:
         serializedVersion: 2
-        x: 162
-        y: 15
-        width: 12
-        height: 18
+        x: 144
+        y: 0
+        width: 48
+        height: 48
       alignment: 9
-      pivot: {x: 0.5, y: 0.083333336}
+      pivot: {x: 0.5, y: 0.34375}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +225,12 @@ TextureImporter:
       name: player_walk_right_4
       rect:
         serializedVersion: 2
-        x: 210
-        y: 15
-        width: 12
-        height: 18
+        x: 192
+        y: 0
+        width: 48
+        height: 48
       alignment: 9
-      pivot: {x: 0.5, y: 0.083333336}
+      pivot: {x: 0.5, y: 0.34375}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +247,12 @@ TextureImporter:
       name: player_walk_right_5
       rect:
         serializedVersion: 2
-        x: 258
-        y: 15
-        width: 12
-        height: 19
+        x: 240
+        y: 0
+        width: 48
+        height: 48
       alignment: 9
-      pivot: {x: 0.5, y: 0.078947365}
+      pivot: {x: 0.5, y: 0.34375}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +269,12 @@ TextureImporter:
       name: player_walk_right_6
       rect:
         serializedVersion: 2
-        x: 306
-        y: 15
-        width: 12
-        height: 18
+        x: 288
+        y: 0
+        width: 48
+        height: 48
       alignment: 9
-      pivot: {x: 0.5, y: 0.083333336}
+      pivot: {x: 0.5, y: 0.34375}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +291,12 @@ TextureImporter:
       name: player_walk_right_7
       rect:
         serializedVersion: 2
-        x: 354
-        y: 15
-        width: 12
-        height: 18
+        x: 336
+        y: 0
+        width: 48
+        height: 48
       alignment: 9
-      pivot: {x: 0.5, y: 0.083333336}
+      pivot: {x: 0.5, y: 0.34375}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []

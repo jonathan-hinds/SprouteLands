@@ -78,7 +78,7 @@ namespace MyProject.Interaction
             for (int i = 0; i < hits.Length; i++)
             {
                 NPCDialogue npc = hits[i].GetComponentInParent<NPCDialogue>();
-                if (npc == null || !npc.HasDialogue || npc.IsConversationActive)
+                if (npc == null || !npc.CanInteract || npc.IsConversationActive)
                     continue;
 
                 float distanceSquared = ((Vector2)npc.transform.position - origin).sqrMagnitude;
@@ -96,7 +96,7 @@ namespace MyProject.Interaction
             for (int i = 0; i < npcs.Length; i++)
             {
                 NPCDialogue npc = npcs[i];
-                if (npc == null || !npc.HasDialogue || npc.IsConversationActive)
+                if (npc == null || !npc.CanInteract || npc.IsConversationActive)
                     continue;
 
                 float distanceSquared = ((Vector2)npc.transform.position - origin).sqrMagnitude;

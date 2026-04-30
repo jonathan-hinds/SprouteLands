@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b6f2eeb526a7d8a47b925e248d681093, type: 3}
+  m_Name: Scout NPC Dialogue Profile
+  m_EditorClassIdentifier: 
+  content:
+    displayName: Scout
+    repeatMode: 0
+    initialLines:
+    - Keeping an eye on the path. Teemo asked for a report, didn't he?
+    - Tell him the route is clear enough for patrol practice.
+    repeatLines:
+    - Still watching the road. Still suspiciously quiet.
+    questPromptLine: What do you need?
+    questDecisionPromptLine: Take this on?
+    portraitFrames:
+    - {fileID: 1970480298365343531, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+    - {fileID: -7994135617060442103, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+    - {fileID: -5112534357843503084, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+    - {fileID: -3342098438314829213, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+    - {fileID: 843163274164494198, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+    - {fileID: -1477466772274067586, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+    - {fileID: -9023013975261392003, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+    - {fileID: 8440026112536140915, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+    - {fileID: 1869672424719168596, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+    - {fileID: 8538696522051917583, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+    - {fileID: 1837595201209852391, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+    - {fileID: -5561910804362070636, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+    - {fileID: -3898962362876669079, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+    - {fileID: 461727424417305925, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+    - {fileID: -3705984622527589167, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+    - {fileID: 1047676403399030260, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+    - {fileID: 9211531376593056725, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+    - {fileID: 7754314100072846313, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+    - {fileID: -5433717645434280486, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+    - {fileID: 7373037484854614341, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+    - {fileID: 320432923443690101, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+    - {fileID: 5607408986276807649, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+    - {fileID: 8891053213302425352, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+    - {fileID: 6949642091347784085, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+    - {fileID: -1488784685610014520, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+    - {fileID: -1831675426746906338, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+    - {fileID: -5916725549161902671, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+    - {fileID: -5022184526870376518, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+    - {fileID: 7385074121010104002, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+    - {fileID: -2972729571088622708, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+    - {fileID: 2920661751918800813, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+    - {fileID: -7663451730262974453, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+    - {fileID: -7511033295377999943, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+    - {fileID: 8860822093647603643, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+    - {fileID: -5400227937252198218, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+    - {fileID: -1623532475584870234, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+    - {fileID: 2929524383477330425, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+  quests: []

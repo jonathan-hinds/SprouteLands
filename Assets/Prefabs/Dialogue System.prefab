@@ -47,6 +47,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   dialogWindowSprite: {fileID: 2145835728194073628, guid: 447c0dbdefdae3b47b1ec5a78bad5d4d, type: 3}
+  playerDialogWindowSprite: {fileID: -8813226016143968884, guid: 4be149b4c93b312409432c144c6531b0, type: 3}
+  questDetailsPanelSprite: {fileID: -7390560224966502635, guid: c23932be778e44d459b5d4441c70a1b1, type: 3}
+  questRequirementSlotSprite: {fileID: -2476932275191213472, guid: a17fde8e11f5ed741946de2609c403e8, type: 3}
   dialogFont: {fileID: 12800000, guid: 177c7e77ff4666644890cbf1e6b7b82b, type: 3}
   defaultPortraitFrames:
   - {fileID: 1970480298365343531, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
@@ -70,6 +73,22 @@ MonoBehaviour:
   - {fileID: -5433717645434280486, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
   - {fileID: 7373037484854614341, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
   - {fileID: 320432923443690101, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+  - {fileID: 5607408986276807649, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+  - {fileID: 8891053213302425352, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+  - {fileID: 6949642091347784085, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+  - {fileID: -1488784685610014520, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+  - {fileID: -1831675426746906338, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+  - {fileID: -5916725549161902671, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+  - {fileID: -5022184526870376518, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+  - {fileID: 7385074121010104002, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+  - {fileID: -2972729571088622708, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+  - {fileID: 2920661751918800813, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+  - {fileID: -7663451730262974453, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+  - {fileID: -7511033295377999943, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+  - {fileID: 8860822093647603643, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+  - {fileID: -5400227937252198218, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+  - {fileID: -1623532475584870234, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+  - {fileID: 2929524383477330425, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
   continueIndicatorFrames:
   - {fileID: -9167932111408990061, guid: 781e7066dcb71c44982419d31eedb872, type: 3}
   - {fileID: 396171821069622382, guid: 781e7066dcb71c44982419d31eedb872, type: 3}
@@ -83,11 +102,15 @@ MonoBehaviour:
   advanceActionName: Interact
   uiActionMapName: UI
   submitActionName: Submit
+  navigateActionName: Navigate
+  cancelActionName: Cancel
   charactersPerSecond: 38
   portraitFramesPerSecond: 12
   continueIndicatorFramesPerSecond: 8
   initialInputDelay: 0.18
   inputDebounceTime: 0.08
+  portraitIdleVariationDelayRange: {x: 2.4, y: 5.2}
+  portraitEarWiggleChance: 0.35
   openAnimationDuration: 0.38
   closeAnimationDuration: 0.32
   openOvershootScale: 1.16
@@ -95,13 +118,36 @@ MonoBehaviour:
   closeOvershootScale: 1.08
   closeDustParticles: {fileID: 1498632671863132059}
   closeDustBurstCount: 18
-  dialogWindowSize: {x: 900, y: 186}
-  dialogWindowOffset: {x: 0, y: 72}
+  dialogWindowSize: {x: 800, y: 186}
+  dialogWindowOffset: {x: 32, y: 72}
   portraitSize: {x: 144, y: 144}
   portraitOffset: {x: 48, y: 20}
   continueIndicatorSize: {x: 48, y: 48}
   continueIndicatorOffset: {x: -44, y: 18}
   dialogFontSize: 28
+  dialogPromptLiftOffset: {x: 0, y: 168}
+  playerDialogWindowSize: {x: 800, y: 178}
+  playerDialogWindowOffset: {x: 32, y: 38}
+  choiceTextPadding: {x: 86, y: 30}
+  choiceFontSize: 24
+  minimumChoiceRowHeight: 30
+  choiceNavigationDebounceTime: 0.16
+  choiceNormalColor: {r: 0.13, g: 0.07, b: 0.08, a: 1}
+  choiceSelectedColor: {r: 0.98, g: 0.84, b: 0.36, a: 1}
+  choiceDisabledColor: {r: 0.35, g: 0.31, b: 0.29, a: 0.65}
+  choiceHighlightColor: {r: 0.35, g: 0.18, b: 0.06, a: 0.22}
+  questDetailsPanelSize: {x: 378, y: 434}
+  questDetailsPanelOffset: {x: -42, y: 48}
+  questDetailsPadding: {x: 40, y: 36}
+  questRequirementSlotSize: {x: 44, y: 44}
+  questRequirementRowHeight: 52
+  questRequirementRowSpacing: 8
+  questTitleFontSize: 23
+  questDescriptionFontSize: 15
+  questRequirementFontSize: 16
+  questTitleColor: {r: 0.98, g: 0.84, b: 0.36, a: 1}
+  questBodyColor: {r: 0.13, g: 0.07, b: 0.08, a: 1}
+  questMutedColor: {r: 0.38, g: 0.27, b: 0.19, a: 1}
   playerController: {fileID: 0}
   dialogCanvas: {fileID: 8152061845029141611}
   dialogGroup: {fileID: 445079909098271749}
@@ -110,6 +156,16 @@ MonoBehaviour:
   portraitImage: {fileID: 6250968434859138717}
   dialogText: {fileID: 2608228564531984975}
   continueIndicatorImage: {fileID: 7780782273311717257}
+  playerDialogGroup: {fileID: 0}
+  playerDialogWindowRect: {fileID: 0}
+  playerDialogWindowImage: {fileID: 0}
+  choiceContainer: {fileID: 0}
+  questDetailsGroup: {fileID: 0}
+  questDetailsPanelRect: {fileID: 0}
+  questDetailsPanelImage: {fileID: 0}
+  questDetailsTitleText: {fileID: 0}
+  questDetailsDescriptionText: {fileID: 0}
+  questObjectiveContainer: {fileID: 0}
 --- !u!1 &3315237308996142069
 GameObject:
   m_ObjectHideFlags: 0
@@ -375,11 +431,11 @@ RectTransform:
   - {fileID: 6056466633452816988}
   m_Father: {fileID: 4998470150274981434}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0}
-  m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: 0, y: 72}
-  m_SizeDelta: {x: 900, y: 186}
-  m_Pivot: {x: 0.5, y: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 32, y: 72}
+  m_SizeDelta: {x: 800, y: 186}
+  m_Pivot: {x: 0, y: 0}
 --- !u!222 &7162176819006890850
 CanvasRenderer:
   m_ObjectHideFlags: 0

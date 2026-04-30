@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a0c4fe08d314e8baad0a7f83c9d83ad, type: 3}
+  m_Name: GameItemSystemsConfig
+  m_EditorClassIdentifier: 
+  itemCatalog:
+  - {fileID: 11400000, guid: edb0ad2e6a1b4eeea8975481f0cdb5de, type: 2}
+  - {fileID: 11400000, guid: caa2cc2fc24a43b58c4b9b870dd042f6, type: 2}
+  - {fileID: 11400000, guid: e0c9f7ecb2dd4c6981fbd1c57b0e11ad, type: 2}
+  inputActions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+  actionMapName: Player
+  inventoryToggleActionName: Inventory
+  weedActionName: Attack
+  inventorySlotCount: 32
+  inventoryColumns: 8
+  inventoryVisibleRows: 4
+  inventoryPanelSprite: {fileID: -7390560224966502635, guid: c23932be778e44d459b5d4441c70a1b1, type: 3}
+  emptySlotSprite: {fileID: -2476932275191213472, guid: a17fde8e11f5ed741946de2609c403e8, type: 3}
+  filledSlotSprite: {fileID: 8041209020178883423, guid: a17fde8e11f5ed741946de2609c403e8, type: 3}
+  inventoryFont: {fileID: 12800000, guid: 177c7e77ff4666644890cbf1e6b7b82b, type: 3}
+  hoeAnimationSet: {fileID: 11400000, guid: 44ee65d231657314d84b879bce77d720, type: 2}
+  weedDropTable: {fileID: 11400000, guid: a7d1e43d1d064d79a9f0d731da8776c1, type: 2}
+  weedTilemapName: Weeds Tilemap
+  legacyFoliageTilemapName: Foliage Tilemap
+  weedsLayerName: Weeds
+  weedReach: 0.9
+  weedSearchRadius: 0.55

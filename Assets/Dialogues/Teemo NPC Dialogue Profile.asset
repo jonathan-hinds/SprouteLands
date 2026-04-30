@@ -22,6 +22,8 @@ MonoBehaviour:
     - Come back any time. I will have an equally important update ready.
     repeatLines:
     - Still on watch. Still very official.
+    questPromptLine: What can I help you with?
+    questDecisionPromptLine: Will you help?
     portraitFrames:
     - {fileID: 1970480298365343531, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
     - {fileID: -7994135617060442103, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
@@ -44,3 +46,22 @@ MonoBehaviour:
     - {fileID: -5433717645434280486, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
     - {fileID: 7373037484854614341, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
     - {fileID: 320432923443690101, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+    - {fileID: 5607408986276807649, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+    - {fileID: 8891053213302425352, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+    - {fileID: 6949642091347784085, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+    - {fileID: -1488784685610014520, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+    - {fileID: -1831675426746906338, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+    - {fileID: -5916725549161902671, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+    - {fileID: -5022184526870376518, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+    - {fileID: 7385074121010104002, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+    - {fileID: -2972729571088622708, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+    - {fileID: 2920661751918800813, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+    - {fileID: -7663451730262974453, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+    - {fileID: -7511033295377999943, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+    - {fileID: 8860822093647603643, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+    - {fileID: -5400227937252198218, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+    - {fileID: -1623532475584870234, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+    - {fileID: 2929524383477330425, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
+  quests:
+  - {fileID: 11400000, guid: c6b6bca3dd9a4e79b7bf1bfa311e1aca, type: 2}
+  - {fileID: 11400000, guid: 3c8465425816b9c4f82eaf3d55c7fea2, type: 2}

@@ -60,6 +60,9 @@ namespace MyProject.Player
         private static readonly int SpeedHash = Animator.StringToHash("Speed");
         private const float DuplicateFootstepEventWindow = 0.05f;
 
+        public Vector2 FacingDirection => facing.sqrMagnitude > 0.0001f ? facing.normalized : Vector2.down;
+        public bool IsMovementLocked => movementLocked;
+
         private void Reset()
         {
             body = GetComponent<Rigidbody2D>();

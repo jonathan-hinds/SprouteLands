@@ -22,7 +22,11 @@ namespace MyProject.Editor.Tiles
         private const string FoliagePalettePath = "Assets/TilePalettes/Foliage.prefab";
         private const string MineralsPalettePath = "Assets/TilePalettes/Minerals.prefab";
         private const string PlayerSpritesFolder = "Assets/Sprites/Player";
-        private const float PlayerFootPivotPixels = 1.5f;
+        private const string WeedsTilemapName = "Weeds Tilemap";
+        private const string LegacyFoliageTilemapName = "Foliage Tilemap";
+        private const string WeedsLayerName = "Weeds";
+        private const float PlayerFrameSizePixels = 48f;
+        private const float PlayerFootPivotYInFramePixels = 16.5f;
 
         private static readonly HashSet<int> MineralSpriteIndices = new HashSet<int>
         {
@@ -142,17 +146,104 @@ namespace MyProject.Editor.Tiles
             {
                 string path = AssetDatabase.GUIDToAssetPath(guid);
                 TextureImporter importer = AssetImporter.GetAtPath(path) as TextureImporter;
-                if (importer == null || importer.spriteImportMode != SpriteImportMode.Multiple)
+                if (importer == null)
                     continue;
 
-                if (ConfigureSpritePivots(importer, sprite =>
-                    new Vector2(0.5f, Mathf.Clamp01(PlayerFootPivotPixels / Mathf.Max(1f, sprite.rect.height)))))
+                if (ConfigurePlayerSpriteSheet(importer, path))
                 {
                     EditorUtility.SetDirty(importer);
                     importer.SaveAndReimport();
                     AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceUpdate);
                 }
             }
+        }
+
+        private static bool ConfigurePlayerSpriteSheet(TextureImporter importer, string path)
+        {
+            bool changed = false;
+
+            if (!Mathf.Approximately(importer.spritePixelsPerUnit, 16f))
+            {
+                importer.spritePixelsPerUnit = 16f;
+                changed = true;
+            }
+
+            if (importer.filterMode != FilterMode.Point)
+            {
+                importer.filterMode = FilterMode.Point;
+                changed = true;
+            }
+
+            if (importer.textureCompression != TextureImporterCompression.Uncompressed)
+            {
+                importer.textureCompression = TextureImporterCompression.Uncompressed;
+                changed = true;
+            }
+
+            if (importer.spriteImportMode != SpriteImportMode.Multiple)
+            {
+                importer.spriteImportMode = SpriteImportMode.Multiple;
+                changed = true;
+            }
+
+            Texture2D texture = AssetDatabase.LoadAssetAtPath<Texture2D>(path);
+            if (texture == null)
+                return changed;
+
+            SpriteDataProviderFactories factories = new SpriteDataProviderFactories();
+            factories.Init();
+
+            ISpriteEditorDataProvider dataProvider = factories.GetSpriteEditorDataProviderFromObject(importer);
+            if (dataProvider == null)
+                return changed;
+
+            dataProvider.InitSpriteEditorDataProvider();
+            SpriteRect[] spriteRects = dataProvider.GetSpriteRects() ?? new SpriteRect[0];
+
+            string baseName = Path.GetFileNameWithoutExtension(path);
+            int columns = Mathf.Max(1, Mathf.FloorToInt(texture.width / PlayerFrameSizePixels));
+            int rows = Mathf.Max(1, Mathf.FloorToInt(texture.height / PlayerFrameSizePixels));
+            int expectedFrames = columns * rows;
+            Vector2 framePivot = new Vector2(0.5f, Mathf.Clamp01(PlayerFootPivotYInFramePixels / PlayerFrameSizePixels));
+            SpriteRect[] configuredSprites = new SpriteRect[expectedFrames];
+
+            for (int i = 0; i < expectedFrames; i++)
+            {
+                SpriteRect sprite = i < spriteRects.Length ? spriteRects[i] : new SpriteRect { spriteID = GUID.Generate() };
+                int frameIndex = i;
+                int x = frameIndex % columns;
+                int y = frameIndex / columns;
+                Rect frameRect = new Rect(x * PlayerFrameSizePixels, y * PlayerFrameSizePixels, PlayerFrameSizePixels, PlayerFrameSizePixels);
+                string frameName = $"{baseName}_{frameIndex}";
+
+                if (sprite.name == frameName &&
+                    sprite.alignment == SpriteAlignment.Custom &&
+                    Approximately(sprite.pivot, framePivot) &&
+                    Approximately(sprite.rect, frameRect))
+                {
+                    configuredSprites[i] = sprite;
+                    continue;
+                }
+
+                sprite.name = frameName;
+                sprite.alignment = SpriteAlignment.Custom;
+                sprite.pivot = framePivot;
+                sprite.rect = frameRect;
+                configuredSprites[i] = sprite;
+                changed = true;
+            }
+
+            if (spriteRects.Length != configuredSprites.Length)
+                changed = true;
+
+            if (changed)
+            {
+                dataProvider.SetSpriteRects(configuredSprites);
+                dataProvider.Apply();
+                EditorUtility.SetDirty(importer);
+            }
+
+            return changed;
         }
 
         private static bool ConfigureSpritePivots(TextureImporter importer, System.Func<SpriteRect, Vector2> getPivot)
@@ -194,6 +285,14 @@ namespace MyProject.Editor.Tiles
         private static bool Approximately(Vector2 a, Vector2 b)
         {
             return Mathf.Approximately(a.x, b.x) && Mathf.Approximately(a.y, b.y);
+        }
+
+        private static bool Approximately(Rect a, Rect b)
+        {
+            return Mathf.Approximately(a.x, b.x) &&
+                   Mathf.Approximately(a.y, b.y) &&
+                   Mathf.Approximately(a.width, b.width) &&
+                   Mathf.Approximately(a.height, b.height);
         }
 
         private static void EnsureFolders()
@@ -335,8 +434,13 @@ namespace MyProject.Editor.Tiles
                 world = worldObject.AddComponent<Grid>();
             }
 
-            Tilemap foliage = EnsureTilemap(world.transform, "Foliage Tilemap", 10, true);
+            Tilemap foliage = EnsureTilemap(world.transform, WeedsTilemapName, 10, true, LegacyFoliageTilemapName);
             Tilemap minerals = EnsureTilemap(world.transform, "Minerals Tilemap", 10, false);
+
+            int weedsLayer = LayerMask.NameToLayer(WeedsLayerName);
+            if (weedsLayer >= 0)
+                foliage.gameObject.layer = weedsLayer;
+
             EnsurePlayerSorting();
             EnsureMineralCollision(minerals);
             EnsureMapBoundary(world.gameObject);
@@ -347,10 +451,14 @@ namespace MyProject.Editor.Tiles
             EditorSceneManager.SaveScene(world.gameObject.scene);
         }
 
-        private static Tilemap EnsureTilemap(Transform parent, string name, int sortingOrder, bool wind)
+        private static Tilemap EnsureTilemap(Transform parent, string name, int sortingOrder, bool wind, string legacyName = null)
         {
             Transform existing = parent.Find(name);
+            if (existing == null && !string.IsNullOrWhiteSpace(legacyName))
+                existing = parent.Find(legacyName);
+
             GameObject tilemapObject = existing != null ? existing.gameObject : new GameObject(name);
+            tilemapObject.name = name;
             tilemapObject.transform.SetParent(parent, false);
 
             Tilemap tilemap = tilemapObject.GetComponent<Tilemap>();
@@ -502,7 +610,7 @@ namespace MyProject.Editor.Tiles
         private static bool NeedsSceneSetupRefresh()
         {
             Tilemap[] tilemaps = Object.FindObjectsByType<Tilemap>(FindObjectsSortMode.None);
-            Tilemap foliage = tilemaps.FirstOrDefault(tilemap => tilemap.name == "Foliage Tilemap");
+            Tilemap foliage = tilemaps.FirstOrDefault(tilemap => tilemap.name == WeedsTilemapName || tilemap.name == LegacyFoliageTilemapName);
             Tilemap minerals = tilemaps.FirstOrDefault(tilemap => tilemap.name == "Minerals Tilemap");
 
             if (NeedsDecorationTilemapRefresh(foliage, true) || NeedsDecorationTilemapRefresh(minerals, false))

@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 579ef87ae5104e019ed109df13a3e31e, type: 3}
+  m_Name: Teemo Scout Check-In Quest
+  m_EditorClassIdentifier: 
+  questId: teemo_scout_check_in
+  title: Scout Check-In
+  description: Teemo wants you to check in with Scout and make sure the path ahead
+    is clear.
+  offerLines:
+  - I need a reliable field report from Scout.
+  - Could you check in with them before the patrol route gets dramatic?
+  acceptedLines:
+  - Great. Scout is nearby and probably pretending not to need help.
+  declinedLines:
+  - Understood. I will keep squinting professionally down the road.
+  inProgressLines:
+  - Scout should be close by. Check in with them when you can.
+  readyToTurnInLines:
+  - Teemo sent you? Good timing. Tell him the path is clear enough for official-looking
+    patrols.
+  completedLines:
+  - Quest complete. Scout has been checked in with.
+  turnInNpcId: Scout
+  showAcceptedCueOnQuestGiver: 0
+  objectives:
+  - {fileID: 11400000, guid: e9d182afc01fe1c48ad1264b4a36b127, type: 2}

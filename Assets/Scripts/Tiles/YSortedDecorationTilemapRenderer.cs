@@ -95,9 +95,10 @@ namespace MyProject.Tiles
                     continue;
 
                 Vector3 baseWorldPosition = tilemap.CellToWorld(cell) + new Vector3(tilemap.tileAnchor.x, tilemap.tileAnchor.y, 0f);
-                GameObject spriteObject = new GameObject($"Decoration {cell.x},{cell.y}");
-                spriteObject.transform.SetParent(renderRoot, false);
-                spriteObject.transform.position = baseWorldPosition;
+            GameObject spriteObject = new GameObject($"Decoration {cell.x},{cell.y}");
+            spriteObject.layer = gameObject.layer;
+            spriteObject.transform.SetParent(renderRoot, false);
+            spriteObject.transform.position = baseWorldPosition;
 
                 SpriteRenderer spriteRenderer = spriteObject.AddComponent<SpriteRenderer>();
                 spriteRenderer.sprite = sprite;
@@ -140,9 +141,13 @@ namespace MyProject.Tiles
         {
             Transform existing = transform.Find(RenderRootName);
             if (existing != null)
+            {
+                existing.gameObject.layer = gameObject.layer;
                 return existing;
+            }
 
             GameObject root = new GameObject(RenderRootName);
+            root.layer = gameObject.layer;
             Transform rootTransform = root.transform;
             rootTransform.SetParent(transform, false);
             rootTransform.localPosition = Vector3.zero;

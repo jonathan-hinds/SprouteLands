@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 014f14c55c83433f886d9f8c46e6e7bd, type: 3}
+  m_Name: Player Hoe Animation Set
+  m_EditorClassIdentifier: 
+  framesPerSecond: 12
+  impactFrame: 4
+  leftFrames:
+  - {fileID: -2787732707688060328, guid: 675b020cb72a53140992412542f450f5, type: 3}
+  - {fileID: -4469781458166056529, guid: 675b020cb72a53140992412542f450f5, type: 3}
+  - {fileID: -7806447998233628816, guid: 675b020cb72a53140992412542f450f5, type: 3}
+  - {fileID: -9169021326188070396, guid: 675b020cb72a53140992412542f450f5, type: 3}
+  - {fileID: -2720240815773006507, guid: 675b020cb72a53140992412542f450f5, type: 3}
+  - {fileID: -5042800911553289083, guid: 675b020cb72a53140992412542f450f5, type: 3}
+  - {fileID: -7219938588043704011, guid: 675b020cb72a53140992412542f450f5, type: 3}
+  - {fileID: -7551013605672331718, guid: 675b020cb72a53140992412542f450f5, type: 3}
+  rightFrames:
+  - {fileID: -9003196201492190623, guid: 45c60a6e41b862c419738148a8bfed80, type: 3}
+  - {fileID: 9084750422203239882, guid: 45c60a6e41b862c419738148a8bfed80, type: 3}
+  - {fileID: -7678441126717115771, guid: 45c60a6e41b862c419738148a8bfed80, type: 3}
+  - {fileID: 7611937725504746760, guid: 45c60a6e41b862c419738148a8bfed80, type: 3}
+  - {fileID: 6802573498653798343, guid: 45c60a6e41b862c419738148a8bfed80, type: 3}
+  - {fileID: 3020451994916675607, guid: 45c60a6e41b862c419738148a8bfed80, type: 3}
+  - {fileID: 212525246925613468, guid: 45c60a6e41b862c419738148a8bfed80, type: 3}
+  - {fileID: -4397561873567919930, guid: 45c60a6e41b862c419738148a8bfed80, type: 3}
+  upFrames:
+  - {fileID: 2682765920230929015, guid: 2c4e52e803315464eafa538ffdf9a79b, type: 3}
+  - {fileID: 7276745959552630467, guid: 2c4e52e803315464eafa538ffdf9a79b, type: 3}
+  - {fileID: 1283148579785542110, guid: 2c4e52e803315464eafa538ffdf9a79b, type: 3}
+  - {fileID: 629208959668664631, guid: 2c4e52e803315464eafa538ffdf9a79b, type: 3}
+  - {fileID: 209957156199786960, guid: 2c4e52e803315464eafa538ffdf9a79b, type: 3}
+  - {fileID: -8670889614270247963, guid: 2c4e52e803315464eafa538ffdf9a79b, type: 3}
+  - {fileID: 2245190065691407735, guid: 2c4e52e803315464eafa538ffdf9a79b, type: 3}
+  - {fileID: 8787993902148544543, guid: 2c4e52e803315464eafa538ffdf9a79b, type: 3}
+  downFrames:
+  - {fileID: -9003196201492190623, guid: 45c60a6e41b862c419738148a8bfed80, type: 3}
+  - {fileID: 9084750422203239882, guid: 45c60a6e41b862c419738148a8bfed80, type: 3}
+  - {fileID: -7678441126717115771, guid: 45c60a6e41b862c419738148a8bfed80, type: 3}
+  - {fileID: 7611937725504746760, guid: 45c60a6e41b862c419738148a8bfed80, type: 3}
+  - {fileID: 6802573498653798343, guid: 45c60a6e41b862c419738148a8bfed80, type: 3}
+  - {fileID: 3020451994916675607, guid: 45c60a6e41b862c419738148a8bfed80, type: 3}
+  - {fileID: 212525246925613468, guid: 45c60a6e41b862c419738148a8bfed80, type: 3}
+  - {fileID: -4397561873567919930, guid: 45c60a6e41b862c419738148a8bfed80, type: 3}

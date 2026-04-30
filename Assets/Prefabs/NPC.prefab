@@ -26,8 +26,8 @@ Transform:
   m_GameObject: {fileID: 6594686066665553174}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.45, y: 0.92, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: 0.12, y: 0.98, z: 0}
+  m_LocalScale: {x: 6.25, y: 6.25, z: 6.25}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1644631651369725143}
@@ -76,7 +76,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 10030
-  m_Sprite: {fileID: 6085524761092439429, guid: 2c3ddaece755d4046a22f3842883ae80, type: 3}
+  m_Sprite: {fileID: -245245905888374710, guid: a1bbde2b7e4689444ac774b39a07182e, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -315,12 +315,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b4ec51fa0bfdd31409aef7cdc91bc53a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  indicatorSprite: {fileID: 6085524761092439429, guid: 2c3ddaece755d4046a22f3842883ae80, type: 3}
+  indicatorSprite: {fileID: -245245905888374710, guid: a1bbde2b7e4689444ac774b39a07182e, type: 3}
   indicatorRenderer: {fileID: 4430474990287509235}
-  useRendererPositionAsBase: 1
-  localOffset: {x: 0.45, y: 0.92, z: 0}
-  swayAmplitude: 0.06
-  swayFrequency: 1.25
+  useRendererPositionAsBase: 0
+  localOffset: {x: 0.62, y: 1.48, z: 0}
+  targetWorldSize: 1
+  sizeMultiplier: 1
+  swayAmplitude: 0.1
+  swayFrequency: 0.9
+  horizontalDriftAmplitude: 0.06
+  horizontalDriftFrequency: 0.55
   sortingOrderOffset: 30
 --- !u!114 &8326827857959563081
 MonoBehaviour:
@@ -340,7 +344,15 @@ MonoBehaviour:
     repeatMode: 0
     initialLines: []
     repeatLines: []
+    questPromptLine: What can I help you with?
+    questDecisionPromptLine: Will you help?
     portraitFrames: []
+  inlineQuests: []
   dialogIndicator: {fileID: 3351160977573974724}
+  questIndicator: {fileID: 0}
   showIndicatorWhenAvailable: 1
+  questAvailableIcon: {fileID: 368686640447005549, guid: a1bbde2b7e4689444ac774b39a07182e, type: 3}
+  questTurnInIcon: {fileID: 6840030544887831385, guid: a1bbde2b7e4689444ac774b39a07182e, type: 3}
+  acceptedQuestIconAlpha: 0.5
   roamer: {fileID: 387996876645260066}
+  npcId: 

@@ -8,14 +8,19 @@ namespace MyProject.NPC
     {
         [SerializeField] private Sprite indicatorSprite;
         [SerializeField] private SpriteRenderer indicatorRenderer;
-        [SerializeField] private bool useRendererPositionAsBase = true;
-        [SerializeField] private Vector3 localOffset = new(0.42f, 0.88f, 0f);
-        [SerializeField] private float swayAmplitude = 0.06f;
-        [SerializeField] private float swayFrequency = 1.25f;
+        [SerializeField] private bool useRendererPositionAsBase;
+        [SerializeField] private Vector3 localOffset = new(0.62f, 1.48f, 0f);
+        [SerializeField, Min(0.01f)] private float targetWorldSize = 1f;
+        [SerializeField, Min(0.01f)] private float sizeMultiplier = 1f;
+        [SerializeField] private float swayAmplitude = 0.1f;
+        [SerializeField] private float swayFrequency = 0.9f;
+        [SerializeField] private float horizontalDriftAmplitude = 0.06f;
+        [SerializeField] private float horizontalDriftFrequency = 0.55f;
         [SerializeField] private int sortingOrderOffset = 30;
 
         private SpriteRenderer ownerRenderer;
         private Vector3 baseLocalPosition;
+        private float hoverPhase;
         private bool visible;
 
         private void Reset()
@@ -25,6 +30,7 @@ namespace MyProject.NPC
 
         private void Awake()
         {
+            hoverPhase = GetStableHoverPhase();
             EnsureRenderer();
             SetVisible(visible);
         }
@@ -34,7 +40,8 @@ namespace MyProject.NPC
             if (indicatorRenderer == null)
                 return;
 
-            indicatorRenderer.transform.localPosition = baseLocalPosition + Vector3.up * (Mathf.Sin(Time.time * swayFrequency) * swayAmplitude);
+            ApplyRendererScale(indicatorRenderer);
+            PositionRendererAtCenter(indicatorRenderer, GetHoveredCenterPosition());
             UpdateSorting();
         }
 
@@ -84,9 +91,55 @@ namespace MyProject.NPC
             }
 
             indicatorRenderer.sprite = indicatorSprite;
-            baseLocalPosition = useRendererPositionAsBase && !createdRenderer ? indicatorRenderer.transform.localPosition : localOffset;
-            indicatorRenderer.transform.localPosition = baseLocalPosition;
+            ApplyRendererScale(indicatorRenderer);
+            baseLocalPosition = useRendererPositionAsBase && !createdRenderer ? GetRendererCenterLocalPosition(indicatorRenderer) : localOffset;
+            PositionRendererAtCenter(indicatorRenderer, baseLocalPosition);
             UpdateSorting();
+        }
+
+        private Vector3 GetHoveredCenterPosition()
+        {
+            float vertical = Mathf.Sin(Time.time * swayFrequency + hoverPhase) * swayAmplitude;
+            float horizontal = Mathf.Sin(Time.time * horizontalDriftFrequency + hoverPhase * 1.37f) * horizontalDriftAmplitude;
+            return baseLocalPosition + new Vector3(horizontal, vertical, 0f);
+        }
+
+        private void ApplyRendererScale(SpriteRenderer renderer)
+        {
+            if (renderer == null || renderer.sprite == null)
+                return;
+
+            Vector3 spriteSize = renderer.sprite.bounds.size;
+            float largestDimension = Mathf.Max(Mathf.Abs(spriteSize.x), Mathf.Abs(spriteSize.y));
+            if (largestDimension <= 0.0001f)
+                return;
+
+            float parentScale = Mathf.Max(Mathf.Abs(transform.lossyScale.x), Mathf.Abs(transform.lossyScale.y));
+            parentScale = Mathf.Max(parentScale, 0.0001f);
+            float scale = Mathf.Max(0.01f, targetWorldSize * sizeMultiplier) / (largestDimension * parentScale);
+            renderer.transform.localScale = Vector3.one * scale;
+        }
+
+        private static Vector3 GetRendererCenterLocalPosition(SpriteRenderer renderer)
+        {
+            if (renderer == null || renderer.sprite == null)
+                return renderer != null ? renderer.transform.localPosition : Vector3.zero;
+
+            return renderer.transform.localPosition + Vector3.Scale(renderer.sprite.bounds.center, renderer.transform.localScale);
+        }
+
+        private static void PositionRendererAtCenter(SpriteRenderer renderer, Vector3 centerLocalPosition)
+        {
+            if (renderer == null)
+                return;
+
+            Vector3 pivotOffset = renderer.sprite != null ? Vector3.Scale(renderer.sprite.bounds.center, renderer.transform.localScale) : Vector3.zero;
+            renderer.transform.localPosition = centerLocalPosition - pivotOffset;
+        }
+
+        private float GetStableHoverPhase()
+        {
+            return Mathf.Abs(GetInstanceID() % 997) * 0.017f;
         }
 
         private void UpdateSorting()

@@ -10,11 +10,15 @@ namespace MyProject.NPC
         [SerializeField] private DialogueRepeatMode repeatMode = DialogueRepeatMode.RepeatEveryConversation;
         [SerializeField, TextArea(2, 4)] private string[] initialLines = Array.Empty<string>();
         [SerializeField, TextArea(2, 4)] private string[] repeatLines = Array.Empty<string>();
+        [SerializeField] private string questPromptLine = "What can I help you with?";
+        [SerializeField] private string questDecisionPromptLine = "Will you help?";
         [SerializeField] private Sprite[] portraitFrames = Array.Empty<Sprite>();
 
         public string DisplayName => displayName;
         public DialogueRepeatMode RepeatMode => repeatMode;
         public Sprite[] PortraitFrames => portraitFrames;
+        public string QuestPromptLine => string.IsNullOrWhiteSpace(questPromptLine) ? "What can I help you with?" : questPromptLine.Trim();
+        public string QuestDecisionPromptLine => string.IsNullOrWhiteSpace(questDecisionPromptLine) ? "Will you help?" : questDecisionPromptLine.Trim();
 
         public string[] GetInitialLines()
         {

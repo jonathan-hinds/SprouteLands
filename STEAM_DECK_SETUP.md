@@ -55,6 +55,47 @@ For your use case, the clean starting target is:
 5. In Desktop Mode on the Deck, mark the executable as allowed to run if needed.
 6. Launch directly, or add it to Steam as a **Non-Steam Game**.
 
+## Current Steam Deck Build
+
+This project now has a build helper at `Build > Steam Deck > Linux x86_64`.
+
+It writes the Linux build to:
+
+```text
+Builds/SteamDeckLinux/MyProject.x86_64
+```
+
+You can also run it from a terminal with Unity 6000.0.37f1 installed:
+
+```powershell
+& "D:\Unity\6000.0.37f1\Editor\Unity.exe" -batchmode -quit -projectPath . -executeMethod MyProject.Editor.SteamDeckBuild.BuildSteamDeckLinux
+```
+
+To test on Steam Deck:
+
+1. Copy the whole `Builds/SteamDeckLinux` folder to the Deck.
+2. In Desktop Mode, open a terminal in that folder.
+3. Run `chmod +x MyProject.x86_64`.
+4. Double-click `MyProject.x86_64`, or add it in Steam with `Games > Add a Non-Steam Game to My Library`.
+
+## Proton Fallback Build
+
+If Unity's Linux Build Support module is not installed, build the Windows fallback and run it through Proton on Steam Deck.
+
+This folder is already supported by the current project setup:
+
+```text
+Builds/SteamDeckProton/MyProject.exe
+```
+
+To test that build on Deck:
+
+1. Copy the whole `Builds/SteamDeckProton` folder to the Deck.
+2. In Desktop Mode, open Steam and choose `Games > Add a Non-Steam Game to My Library`.
+3. Browse to `MyProject.exe` inside the copied folder and add it.
+4. Open the game's Steam properties, enable `Force the use of a specific Steam Play compatibility tool`, and choose the latest stable Proton.
+5. Launch it from Steam.
+
 ## Nice Early Checks
 
 - Confirm all menus can be used with an Xbox-style controller.
