@@ -16,10 +16,16 @@ MonoBehaviour:
   - {fileID: 11400000, guid: edb0ad2e6a1b4eeea8975481f0cdb5de, type: 2}
   - {fileID: 11400000, guid: caa2cc2fc24a43b58c4b9b870dd042f6, type: 2}
   - {fileID: 11400000, guid: e0c9f7ecb2dd4c6981fbd1c57b0e11ad, type: 2}
+  - {fileID: 11400000, guid: fc0e364d224d4861809ebbbee230035b, type: 2}
+  - {fileID: 11400000, guid: 3110c56c950b4940bab10b8704f4aaf1, type: 2}
+  - {fileID: 11400000, guid: 35eecb86a9de46c38c69c7e306c78ce7, type: 2}
   inputActions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   actionMapName: Player
   inventoryToggleActionName: Inventory
   weedActionName: Attack
+  toolPreviousActionName: Previous
+  toolNextActionName: Next
+  toolWheelActionName: ToolWheel
   inventorySlotCount: 32
   inventoryColumns: 8
   inventoryVisibleRows: 4
@@ -27,6 +33,16 @@ MonoBehaviour:
   emptySlotSprite: {fileID: -2476932275191213472, guid: a17fde8e11f5ed741946de2609c403e8, type: 3}
   filledSlotSprite: {fileID: 8041209020178883423, guid: a17fde8e11f5ed741946de2609c403e8, type: 3}
   inventoryFont: {fileID: 12800000, guid: 177c7e77ff4666644890cbf1e6b7b82b, type: 3}
+  craftingToggleActionName: Crafting
+  craftingRecipes:
+  - {fileID: 11400000, guid: d57ad206c79a448cadfbfc58e6a9805d, type: 2}
+  - {fileID: 11400000, guid: febae0e8e5fb4cd5a2f6f5b0cf77b7ae, type: 2}
+  - {fileID: 11400000, guid: 7f135fd38e3f4cac89060bded349ba94, type: 2}
+  craftingAvailableRequirementSlotSprite: {fileID: 474755728798582229, guid: a17fde8e11f5ed741946de2609c403e8, type: 3}
+  craftingMissingRequirementSlotSprite: {fileID: -287882081924121010, guid: a17fde8e11f5ed741946de2609c403e8, type: 3}
+  toolSlotCount: 8
+  toolSlotSprite: {fileID: -2476932275191213472, guid: a17fde8e11f5ed741946de2609c403e8, type: 3}
+  lootRewardSlotSprite: {fileID: -2476932275191213472, guid: a17fde8e11f5ed741946de2609c403e8, type: 3}
   hoeAnimationSet: {fileID: 11400000, guid: 44ee65d231657314d84b879bce77d720, type: 2}
   weedDropTable: {fileID: 11400000, guid: a7d1e43d1d064d79a9f0d731da8776c1, type: 2}
   weedTilemapName: Weeds Tilemap
@@ -34,3 +50,18 @@ MonoBehaviour:
   weedsLayerName: Weeds
   weedReach: 0.9
   weedSearchRadius: 0.55
+  axeActionName: Attack
+  axeToolProfiles:
+  - {fileID: 11400000, guid: 42ca1efb8a064365b39e98fe0a4cb8fa, type: 2}
+  starterTreeDefinition: {fileID: 11400000, guid: bed9a4016fc643f9a78ed8844bd528d4, type: 2}
+  treeContainerName: Trees
+  starterTreePositions: []
+  worldBuildMoveActionName: Move
+  worldBuildConfirmActionName: Attack
+  worldBuildCancelActionName: ToolWheel
+  soilTilemapName: Soil Tilemap
+  worldBuildLandTilemapNames:
+  - Soil Tilemap
+  - Grass Overlay Tilemap
+  waterTilemapName: Water Tilemap
+  mineralsTilemapName: Minerals Tilemap

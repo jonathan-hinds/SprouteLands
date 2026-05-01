@@ -185,27 +185,22 @@ namespace MyProject.NPC
 
         private IEnumerator RunQuestInteraction(DialogueUIController uiController)
         {
-            while (true)
-            {
-                BuildQuestMenuEntries();
-                if (questMenuEntries.Count == 0)
-                    yield break;
+            BuildQuestMenuEntries();
+            if (questMenuEntries.Count == 0)
+                yield break;
 
-                choiceBuffer.Clear();
-                for (int i = 0; i < questMenuEntries.Count; i++)
-                    choiceBuffer.Add(new DialogueChoiceOption(questMenuEntries[i].Label));
+            choiceBuffer.Clear();
+            for (int i = 0; i < questMenuEntries.Count; i++)
+                choiceBuffer.Add(new DialogueChoiceOption(questMenuEntries[i].Label));
 
-                choiceBuffer.Add(new DialogueChoiceOption("Goodbye."));
+            int selectedChoice = -1;
+            yield return uiController.ShowChoicePrompt(Content.QuestPromptLine, choiceBuffer, selected => selectedChoice = selected);
 
-                int selectedChoice = -1;
-                yield return uiController.ShowChoicePrompt(Content.QuestPromptLine, choiceBuffer, selected => selectedChoice = selected);
+            if (selectedChoice < 0 || selectedChoice >= questMenuEntries.Count)
+                yield break;
 
-                if (selectedChoice < 0 || selectedChoice >= questMenuEntries.Count)
-                    yield break;
-
-                yield return HandleQuestMenuEntry(uiController, questMenuEntries[selectedChoice]);
-                RefreshIndicator();
-            }
+            yield return HandleQuestMenuEntry(uiController, questMenuEntries[selectedChoice]);
+            RefreshIndicator();
         }
 
         private void BuildQuestMenuEntries()

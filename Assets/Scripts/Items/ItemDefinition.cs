@@ -11,6 +11,7 @@ namespace MyProject.Items
         [SerializeField] private string displayName = "Item";
         [SerializeField, TextArea(2, 4)] private string description = "A useful item.";
         [SerializeField] private ItemCategory category = ItemCategory.CraftingMaterial;
+        [SerializeField] private ToolKind toolKind = ToolKind.None;
 
         [Header("Presentation")]
         [SerializeField] private Sprite icon;
@@ -22,6 +23,7 @@ namespace MyProject.Items
         public string DisplayName => string.IsNullOrWhiteSpace(displayName) ? ItemId : displayName.Trim();
         public string Description => string.IsNullOrWhiteSpace(description) ? string.Empty : description.Trim();
         public ItemCategory Category => category;
+        public ToolKind ToolKind => category == ItemCategory.Tool ? toolKind : global::MyProject.Items.ToolKind.None;
         public Sprite Icon => icon;
         public int MaxStackSize => Mathf.Max(1, maxStackSize);
 

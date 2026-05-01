@@ -1465,33 +1465,92 @@ namespace MyProject.UI
             ClearQuestObjectiveRows();
 
             IReadOnlyList<QuestObjectiveDefinition> objectives = quest != null ? quest.Objectives : null;
+            float nextRowY = 0f;
+            int requirementIndex = 0;
+            nextRowY = CreateQuestSectionHeaderRow("Requirements", nextRowY);
+
             if (objectives == null || objectives.Count == 0)
             {
-                CreateQuestObjectiveRow(0, new QuestObjectiveDisplayInfo("No listed requirements.", null, 0, 1, false));
-                return;
+                nextRowY = CreateQuestObjectiveRow(nextRowY, requirementIndex, new QuestObjectiveDisplayInfo("No listed requirements.", null, 0, 1, false));
+                requirementIndex++;
             }
-
-            int rowIndex = 0;
-            for (int i = 0; i < objectives.Count; i++)
+            else
             {
-                QuestObjectiveDefinition objective = objectives[i];
-                if (objective == null)
-                    continue;
+                for (int i = 0; i < objectives.Count; i++)
+                {
+                    QuestObjectiveDefinition objective = objectives[i];
+                    if (objective == null)
+                        continue;
 
-                CreateQuestObjectiveRow(rowIndex, objective.GetDisplayInfo());
-                rowIndex++;
+                    nextRowY = CreateQuestObjectiveRow(nextRowY, requirementIndex, objective.GetDisplayInfo());
+                    requirementIndex++;
+                }
             }
 
-            if (rowIndex == 0)
-                CreateQuestObjectiveRow(0, new QuestObjectiveDisplayInfo("No listed requirements.", null, 0, 1, false));
+            if (requirementIndex == 0)
+                nextRowY = CreateQuestObjectiveRow(nextRowY, requirementIndex, new QuestObjectiveDisplayInfo("No listed requirements.", null, 0, 1, false));
+
+            nextRowY += GetQuestDetailRowSpacing() * 0.5f;
+            nextRowY = CreateQuestSectionHeaderRow("Rewards", nextRowY);
+
+            IReadOnlyList<QuestReward> rewards = quest != null ? quest.Rewards : null;
+            int rewardIndex = 0;
+            if (rewards != null)
+            {
+                for (int i = 0; i < rewards.Count; i++)
+                {
+                    QuestReward reward = rewards[i];
+                    if (reward == null || !reward.IsValid)
+                        continue;
+
+                    nextRowY = CreateQuestRewardRow(nextRowY, rewardIndex, reward.GetDisplayInfo());
+                    rewardIndex++;
+                }
+            }
+
+            if (rewardIndex == 0)
+                CreateQuestPlaceholderRow("No listed rewards.", nextRowY);
         }
 
-        private void CreateQuestObjectiveRow(int index, QuestObjectiveDisplayInfo info)
+        private float CreateQuestSectionHeaderRow(string label, float yOffset)
+        {
+            float headerHeight = Mathf.Max(18f, GetQuestDetailRowHeight() * 0.42f);
+            int fontSize = Mathf.Max(12, questRequirementFontSize - 1);
+            return CreateQuestDetailRow($"{label} Header", yOffset, headerHeight, label, null, questTitleColor, fontSize);
+        }
+
+        private float CreateQuestObjectiveRow(float yOffset, int index, QuestObjectiveDisplayInfo info)
+        {
+            Color labelColor = info.ShowAmount ? questBodyColor : questMutedColor;
+            return CreateQuestDetailRow($"Requirement {index + 1}", yOffset, GetQuestDetailRowHeight(), info.RequirementText, info.Icon, labelColor, questRequirementFontSize);
+        }
+
+        private float CreateQuestRewardRow(float yOffset, int index, QuestRewardDisplayInfo info)
+        {
+            return CreateQuestDetailRow($"Reward {index + 1}", yOffset, GetQuestDetailRowHeight(), info.RewardText, info.Icon, questBodyColor, questRequirementFontSize);
+        }
+
+        private float CreateQuestPlaceholderRow(string label, float yOffset)
+        {
+            return CreateQuestDetailRow(label, yOffset, GetQuestDetailRowHeight(), label, null, questMutedColor, questRequirementFontSize);
+        }
+
+        private float GetQuestDetailRowHeight()
+        {
+            return Mathf.Max(questRequirementSlotSize.y, questRequirementRowHeight - 8f);
+        }
+
+        private float GetQuestDetailRowSpacing()
+        {
+            return Mathf.Min(questRequirementRowSpacing, 4f);
+        }
+
+        private float CreateQuestDetailRow(string rowName, float yOffset, float rowHeight, string labelText, Sprite icon, Color labelColor, int fontSize)
         {
             if (questObjectiveContainer == null)
-                return;
+                return yOffset;
 
-            GameObject rowObject = new($"Requirement {index + 1}", typeof(RectTransform));
+            GameObject rowObject = new(rowName, typeof(RectTransform));
             rowObject.transform.SetParent(questObjectiveContainer, false);
             questObjectiveRows.Add(rowObject);
 
@@ -1499,11 +1558,11 @@ namespace MyProject.UI
             rowRect.anchorMin = new Vector2(0f, 1f);
             rowRect.anchorMax = new Vector2(1f, 1f);
             rowRect.pivot = new Vector2(0.5f, 1f);
-            rowRect.sizeDelta = new Vector2(0f, questRequirementRowHeight);
-            rowRect.anchoredPosition = new Vector2(0f, -(questRequirementRowHeight + questRequirementRowSpacing) * index);
+            rowRect.sizeDelta = new Vector2(0f, rowHeight);
+            rowRect.anchoredPosition = new Vector2(0f, -yOffset);
 
             float labelLeft = 0f;
-            if (info.Icon != null)
+            if (icon != null)
             {
                 GameObject slotObject = new("Slot", typeof(RectTransform));
                 slotObject.transform.SetParent(rowObject.transform, false);
@@ -1522,7 +1581,7 @@ namespace MyProject.UI
                 GameObject iconObject = new("Icon", typeof(RectTransform));
                 iconObject.transform.SetParent(slotObject.transform, false);
                 Image iconImage = iconObject.AddComponent<Image>();
-                iconImage.sprite = info.Icon;
+                iconImage.sprite = icon;
                 iconImage.preserveAspect = true;
                 iconImage.raycastTarget = false;
 
@@ -1536,16 +1595,19 @@ namespace MyProject.UI
                 labelLeft = questRequirementSlotSize.x + 16f;
             }
 
-            Text label = CreateQuestDetailsText("Label", rowRect, TextAnchor.MiddleLeft, questRequirementFontSize, info.ShowAmount ? questBodyColor : questMutedColor);
-            label.text = info.RequirementText;
+            Text label = CreateQuestDetailsText("Label", rowRect, TextAnchor.MiddleLeft, fontSize, labelColor);
+            label.text = string.IsNullOrWhiteSpace(labelText) ? "Quest detail" : labelText.Trim();
             label.horizontalOverflow = HorizontalWrapMode.Wrap;
             label.verticalOverflow = VerticalWrapMode.Truncate;
+            label.lineSpacing = 0.9f;
 
             RectTransform labelRect = label.rectTransform;
             labelRect.anchorMin = Vector2.zero;
             labelRect.anchorMax = Vector2.one;
             labelRect.offsetMin = new Vector2(labelLeft, 0f);
             labelRect.offsetMax = Vector2.zero;
+
+            return yOffset + rowHeight + GetQuestDetailRowSpacing();
         }
 
         private Text CreateQuestDetailsText(string name, Transform parent, TextAnchor alignment, int size, Color color)

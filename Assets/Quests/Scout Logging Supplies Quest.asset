@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 579ef87ae5104e019ed109df13a3e31e, type: 3}
+  m_Name: Scout Logging Supplies Quest
+  m_EditorClassIdentifier: 
+  questId: scout_logging_supplies
+  title: Logging Supplies
+  description: Scout wants you to test the axe by bringing back sturdy logs.
+  offerLines:
+  - That axe should bite better than it looks.
+  - Bring back three logs and we will know it is more than decoration.
+  acceptedLines:
+  - Aim for the trunk, watch the timing bar, and make the good hits count.
+  declinedLines:
+  - Fair. The trees will continue standing there very confidently.
+  inProgressLines:
+  - Use the axe on the trees nearby. Three logs will do.
+  readyToTurnInLines:
+  - Good timber. That axe is officially useful.
+  completedLines:
+  - Quest complete. We have logs, proof, and only a few extra leaves everywhere.
+  turnInNpcId: Scout
+  showAcceptedCueOnQuestGiver: 1
+  objectives:
+  - {fileID: 11400000, guid: b00804e670f6490a828b099901faee03, type: 2}
+  requiredCompletedQuestIds:
+  - teemo_practice_supplies
+  rewards:
+  - item: {fileID: 11400000, guid: 35eecb86a9de46c38c69c7e306c78ce7, type: 2}
+    amount: 10
+    preferToolSlot: 0
+    selectIfTool: 0

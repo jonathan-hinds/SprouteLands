@@ -48,6 +48,23 @@ namespace MyProject.Quests
             Changed?.Invoke();
         }
 
+        public bool TryCommitTurnInRequirements()
+        {
+            for (int i = 0; i < objectives.Count; i++)
+            {
+                if (!objectives[i].CanSatisfyTurnInRequirements())
+                    return false;
+            }
+
+            for (int i = 0; i < objectives.Count; i++)
+            {
+                if (!objectives[i].TryCommitTurnInRequirements())
+                    return false;
+            }
+
+            return true;
+        }
+
         public void Dispose()
         {
             DisposeObjectives();

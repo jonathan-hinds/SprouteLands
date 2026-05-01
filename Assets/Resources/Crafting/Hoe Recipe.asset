@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb98956acc234c1e9d3378849ded341a, type: 3}
+  m_Name: Hoe Recipe
+  m_EditorClassIdentifier: 
+  recipeId: craft_hoe
+  displayName: Hoe
+  description: Craft a starter hoe.
+  recipeType: 0
+  requirements:
+  - item: {fileID: 11400000, guid: caa2cc2fc24a43b58c4b9b870dd042f6, type: 2}
+    amount: 2
+  - item: {fileID: 11400000, guid: e0c9f7ecb2dd4c6981fbd1c57b0e11ad, type: 2}
+    amount: 1
+  itemOutput: {fileID: 11400000, guid: fc0e364d224d4861809ebbbee230035b, type: 2}
+  itemOutputAmount: 1
+  worldBuildable: {fileID: 0}

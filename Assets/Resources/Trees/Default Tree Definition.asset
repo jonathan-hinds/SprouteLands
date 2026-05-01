@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ab13d15247fe43428fc4b470a0b578da, type: 3}
+  m_Name: Default Tree Definition
+  m_EditorClassIdentifier: 
+  maxHealth: 30
+  idleFramesPerSecond: 8
+  fallFramesPerSecond: 12
+  idleFrames:
+  - {fileID: 29257680210164191, guid: b11775d133630434aab3a544e7946dbb, type: 3}
+  - {fileID: -7659986297913137398, guid: b11775d133630434aab3a544e7946dbb, type: 3}
+  - {fileID: 6897244128289431644, guid: b11775d133630434aab3a544e7946dbb, type: 3}
+  - {fileID: -3861887254604068767, guid: b11775d133630434aab3a544e7946dbb, type: 3}
+  - {fileID: -6690345135085966717, guid: b11775d133630434aab3a544e7946dbb, type: 3}
+  - {fileID: -6535535833171211506, guid: b11775d133630434aab3a544e7946dbb, type: 3}
+  - {fileID: 5400239654730500642, guid: b11775d133630434aab3a544e7946dbb, type: 3}
+  - {fileID: -4740406550729835351, guid: b11775d133630434aab3a544e7946dbb, type: 3}
+  - {fileID: 1292023607689251153, guid: b11775d133630434aab3a544e7946dbb, type: 3}
+  - {fileID: -8154022143739752740, guid: b11775d133630434aab3a544e7946dbb, type: 3}
+  - {fileID: -7875482019602234076, guid: b11775d133630434aab3a544e7946dbb, type: 3}
+  - {fileID: 8953117648241423149, guid: b11775d133630434aab3a544e7946dbb, type: 3}
+  fallFrames:
+  - {fileID: -3768170500252321308, guid: 0cadffead0a08b342aaaa873c0a05e7e, type: 3}
+  - {fileID: 523002294401205210, guid: 0cadffead0a08b342aaaa873c0a05e7e, type: 3}
+  - {fileID: 3402621710097498031, guid: 0cadffead0a08b342aaaa873c0a05e7e, type: 3}
+  - {fileID: -5441106918561080007, guid: 0cadffead0a08b342aaaa873c0a05e7e, type: 3}
+  - {fileID: -6095120093476029848, guid: 0cadffead0a08b342aaaa873c0a05e7e, type: 3}
+  - {fileID: 8701644314718898820, guid: 0cadffead0a08b342aaaa873c0a05e7e, type: 3}
+  - {fileID: -9033652629638602509, guid: 0cadffead0a08b342aaaa873c0a05e7e, type: 3}
+  - {fileID: -4618329190285198134, guid: 0cadffead0a08b342aaaa873c0a05e7e, type: 3}
+  - {fileID: -6781426915489272568, guid: 0cadffead0a08b342aaaa873c0a05e7e, type: 3}
+  - {fileID: -6880839120705731493, guid: 0cadffead0a08b342aaaa873c0a05e7e, type: 3}
+  - {fileID: -6974633880277968667, guid: 0cadffead0a08b342aaaa873c0a05e7e, type: 3}
+  - {fileID: -5847312995806614439, guid: 0cadffead0a08b342aaaa873c0a05e7e, type: 3}
+  - {fileID: -2239840989741791781, guid: 0cadffead0a08b342aaaa873c0a05e7e, type: 3}
+  visualOffset: {x: -3, y: 0}
+  chopTargetOffset: {x: 0, y: 0.56}
+  chopTargetRadius: 0.82
+  trunkColliderOffset: {x: 0, y: 0.38}
+  trunkColliderSize: {x: 0.72, y: 0.78}
+  keepColliderAsStump: 1
+  stumpColliderOffset: {x: 0, y: 0.2}
+  stumpColliderSize: {x: 0.62, y: 0.38}
+  hitDropTable: {fileID: 11400000, guid: d69859aa6ac34e6c9078dcbb261fc1fd, type: 2}
+  felledDropTable: {fileID: 11400000, guid: 6faa9ffb4a394c7d9488c808a77fa22b, type: 2}
+  hitDropSpreadRadius: 1
+  felledDropSpreadRadius: 1.35
+  showHealthBar: 1
+  showHealthBarWhenFull: 0
+  healthBarOffset: {x: 0, y: 1.35}
+  healthBarSize: {x: 0.74, y: 0.075}
+  healthBarFillColor: {r: 1, g: 1, b: 1, a: 1}
+  healthBarBackgroundColor: {r: 0.05, g: 0.04, b: 0.04, a: 0.72}
+  healthBarBorder: 0.018
+  healthBarSortingOffset: 20

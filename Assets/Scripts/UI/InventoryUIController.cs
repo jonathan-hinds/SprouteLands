@@ -30,6 +30,7 @@ namespace MyProject.UI
         [Header("Layout")]
         [SerializeField, Min(1)] private int columns = 8;
         [SerializeField, Min(1)] private int visibleRows = 4;
+        [SerializeField, Min(0)] private int toolSlotCount = 8;
         [SerializeField, Min(26f)] private float slotSize = 52f;
         [SerializeField, Min(0f)] private float slotSpacing = 6f;
         [SerializeField] private Vector2 panelPadding = new(28f, 28f);
@@ -42,6 +43,7 @@ namespace MyProject.UI
         private bool isOpen;
         private bool lockedPlayerForInventory;
         private bool wasPlayerLockedBeforeOpen;
+        private int selectedMoveSlotIndex = -1;
 
         private Canvas canvas;
         private CanvasGroup panelGroup;
@@ -108,7 +110,8 @@ namespace MyProject.UI
             Sprite filledSprite,
             Font uiFont,
             int columnCount,
-            int rowCount)
+            int rowCount,
+            int loadoutSlotCount)
         {
             if (inventory != null)
                 inventory.Changed -= Refresh;
@@ -124,6 +127,7 @@ namespace MyProject.UI
             font = uiFont;
             columns = Mathf.Max(1, columnCount);
             visibleRows = Mathf.Max(1, rowCount);
+            toolSlotCount = Mathf.Max(0, loadoutSlotCount);
 
             ResolveInputAction();
             EnsureBuilt();
@@ -153,6 +157,30 @@ namespace MyProject.UI
                 tooltipGroup.alpha = 0f;
         }
 
+        public void HandleSlotActivated(int slotIndex)
+        {
+            if (inventory == null || slotIndex < 0 || slotIndex >= inventory.Capacity)
+                return;
+
+            if (selectedMoveSlotIndex < 0)
+            {
+                if (inventory.IsSlotEmpty(slotIndex))
+                    return;
+
+                selectedMoveSlotIndex = slotIndex;
+                RefreshSlotStates();
+                return;
+            }
+
+            int sourceSlotIndex = selectedMoveSlotIndex;
+            selectedMoveSlotIndex = -1;
+
+            if (sourceSlotIndex != slotIndex)
+                inventory.SwapSlots(sourceSlotIndex, slotIndex);
+
+            Refresh();
+        }
+
         private void Toggle()
         {
             DialogueUIController dialogueUi = DialogueUIController.Instance;
@@ -177,6 +205,7 @@ namespace MyProject.UI
             {
                 HideTooltip();
                 ClearSlotFocus();
+                selectedMoveSlotIndex = -1;
             }
             else
             {
@@ -223,6 +252,8 @@ namespace MyProject.UI
                 ItemStack stack = i < slots.Count ? slots[i] : null;
                 slotViews[i].SetStack(stack, emptySlotSprite, filledSlotSprite);
             }
+
+            RefreshSlotStates();
         }
 
         private void EnsureBuilt()
@@ -419,9 +450,18 @@ namespace MyProject.UI
             countRect.anchoredPosition = new Vector2(-5f, 4f);
             countRect.sizeDelta = new Vector2(32f, 20f);
 
+            Outline outline = slotObject.AddComponent<Outline>();
+            outline.effectDistance = new Vector2(2f, -2f);
+
             InventorySlotView view = slotObject.AddComponent<InventorySlotView>();
-            view.Configure(this, background, icon, count);
+            view.Configure(this, index, background, icon, count, outline);
             slotViews.Add(view);
+        }
+
+        private void RefreshSlotStates()
+        {
+            for (int i = 0; i < slotViews.Count; i++)
+                slotViews[i].SetSlotState(i < toolSlotCount, i == selectedMoveSlotIndex);
         }
 
         private void FocusFirstSlot()

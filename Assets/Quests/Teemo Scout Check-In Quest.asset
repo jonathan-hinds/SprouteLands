@@ -30,7 +30,14 @@ MonoBehaviour:
     patrols.
   completedLines:
   - Quest complete. Scout has been checked in with.
+  - Scout presses a sturdy hoe into your hands. Looks like official field work starts now.
   turnInNpcId: Scout
   showAcceptedCueOnQuestGiver: 0
   objectives:
   - {fileID: 11400000, guid: e9d182afc01fe1c48ad1264b4a36b127, type: 2}
+  requiredCompletedQuestIds: []
+  rewards:
+  - item: {fileID: 11400000, guid: fc0e364d224d4861809ebbbee230035b, type: 2}
+    amount: 1
+    preferToolSlot: 1
+    selectIfTool: 1

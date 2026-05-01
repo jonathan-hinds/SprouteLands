@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9042a53b989b4c57b6a47342a6d52da7, type: 3}
+  m_Name: Bridge
+  m_EditorClassIdentifier: 
+  buildableId: bridge
+  displayName: Bridge
+  description: A wooden bridge section for crossing gaps.
+  icon: {fileID: -323774815091114556, guid: d3b767e227021a24ab3043a076ee5387, type: 3}
+  horizontalSprite: {fileID: -323774815091114556, guid: d3b767e227021a24ab3043a076ee5387, type: 3}
+  verticalSprite: {fileID: -5233663976950038842, guid: d3b767e227021a24ab3043a076ee5387, type: 3}
+  minSegments: 1
+  maxSegments: 12
+  validPreviewColor: {r: 0.8, g: 1, b: 0.8, a: 0.58}
+  invalidPreviewColor: {r: 1, g: 0.45, b: 0.45, a: 0.55}
+  placedRootName: World Builds
+  sortingOrderOffset: 1

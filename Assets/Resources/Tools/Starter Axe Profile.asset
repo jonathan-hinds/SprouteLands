@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d787538cc4fc48a6b36a3fd0760e1c07, type: 3}
+  m_Name: Starter Axe Profile
+  m_EditorClassIdentifier: 
+  toolItem: {fileID: 11400000, guid: 3110c56c950b4940bab10b8704f4aaf1, type: 2}
+  animationSet: {fileID: 11400000, guid: 5513080865af416898f4b6b4a936640c, type: 2}
+  reach: 1.1
+  searchRadius: 0.7
+  useCooldown: 0.2
+  minimumDamage: 0
+  perfectDamage: 10
+  minigame:
+    barWidth: 220
+    barHeight: 18
+    horizontalOffset: 110
+    verticalOffset: 118
+    segmentCount: 6
+    segmentGap: 2
+    startSpeed: 0.25
+    acceleration: 1.55
+    maxSpeed: 2.75
+    maxDuration: 2.35
+    qualityExponent: 1.6
+    segmentColors:
+    - {r: 0.82, g: 0.12, b: 0.08, a: 1}
+    - {r: 0.95, g: 0.28, b: 0.1, a: 1}
+    - {r: 1, g: 0.58, b: 0.14, a: 1}
+    - {r: 0.96, g: 0.82, b: 0.2, a: 1}
+    - {r: 0.48, g: 0.86, b: 0.26, a: 1}
+    - {r: 0.14, g: 0.86, b: 0.32, a: 1}

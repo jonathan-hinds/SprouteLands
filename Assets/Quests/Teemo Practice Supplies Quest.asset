@@ -14,21 +14,29 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   questId: teemo_practice_supplies
   title: Practice Supplies
-  description: Teemo needs a bundle of leaves for his patrol drills.
+  description: Scout wants you to test the hoe by gathering a bundle of leaves.
   offerLines:
-  - I need a bundle of leaves for a very official training exercise.
-  - Clear a weed with your hoe and bring me the leaves if you find any.
+  - That hoe should make short work of the weeds nearby.
+  - Clear one weed and bring me the leaves you find.
   acceptedLines:
-  - Outstanding. One bundle of leaves, then back to me.
+  - Give it a clean swing, then bring me one bundle of leaves.
   declinedLines:
-  - No problem. The weeds will continue being suspicious without us.
+  - No rush. The weeds are holding their formation.
   inProgressLines:
-  - Still looking for those leaves? Try clearing the weeds nearby.
+  - Try the hoe on the weeds nearby. I only need one bundle of leaves.
   readyToTurnInLines:
-  - Perfect. Those leaves look extremely practice-ready.
+  - Good. Clean swing, useful leaves.
   completedLines:
-  - Quest complete. Field readiness officially improved.
-  turnInNpcId: Teemo
+  - Quest complete. You and that hoe are officially field-tested.
+  - Scout hands you a starter axe. The nearby trees could use a practical demonstration.
+  turnInNpcId: Scout
   showAcceptedCueOnQuestGiver: 1
   objectives:
   - {fileID: 11400000, guid: ec1ecf3b5cb849dea0d0fd965e8cd9c1, type: 2}
+  requiredCompletedQuestIds:
+  - teemo_scout_check_in
+  rewards:
+  - item: {fileID: 11400000, guid: 3110c56c950b4940bab10b8704f4aaf1, type: 2}
+    amount: 1
+    preferToolSlot: 1
+    selectIfTool: 1

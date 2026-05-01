@@ -6,21 +6,25 @@ using UnityEngine.UI;
 
 namespace MyProject.UI
 {
-    public sealed class InventorySlotView : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, ISelectHandler, IDeselectHandler
+    public sealed class InventorySlotView : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler, ISelectHandler, IDeselectHandler, ISubmitHandler
     {
         [SerializeField] private Image backgroundImage;
         [SerializeField] private Image iconImage;
         [SerializeField] private Text countText;
+        [SerializeField] private Outline outline;
 
         private InventoryUIController controller;
         private ItemStack stack;
+        private int slotIndex;
 
-        public void Configure(InventoryUIController owner, Image background, Image icon, Text count)
+        public void Configure(InventoryUIController owner, int index, Image background, Image icon, Text count, Outline slotOutline)
         {
             controller = owner;
+            slotIndex = index;
             backgroundImage = background;
             iconImage = icon;
             countText = count;
+            outline = slotOutline;
         }
 
         public void SetStack(ItemStack newStack, Sprite emptySprite, Sprite filledSprite)
@@ -39,9 +43,22 @@ namespace MyProject.UI
 
             if (countText != null)
             {
-                countText.enabled = !isEmpty;
-                countText.text = !isEmpty ? stack.Amount.ToString() : string.Empty;
+                bool showCount = !isEmpty && stack.Amount > 1;
+                countText.enabled = showCount;
+                countText.text = showCount ? stack.Amount.ToString() : string.Empty;
             }
+        }
+
+        public void SetSlotState(bool isToolSlot, bool isMoveSelected)
+        {
+            if (outline == null)
+                return;
+
+            outline.enabled = isToolSlot || isMoveSelected;
+            outline.effectColor = isMoveSelected
+                ? new Color(1f, 0.94f, 0.42f, 1f)
+                : new Color(0.42f, 0.78f, 1f, 0.55f);
+            outline.effectDistance = isMoveSelected ? new Vector2(3f, -3f) : new Vector2(1.5f, -1.5f);
         }
 
         public void OnPointerEnter(PointerEventData eventData)
@@ -56,6 +73,12 @@ namespace MyProject.UI
                 controller.HideTooltip();
         }
 
+        public void OnPointerClick(PointerEventData eventData)
+        {
+            if (controller != null)
+                controller.HandleSlotActivated(slotIndex);
+        }
+
         public void OnSelect(BaseEventData eventData)
         {
             GameAudio.PlaySelection();
@@ -66,6 +89,12 @@ namespace MyProject.UI
         {
             if (controller != null)
                 controller.HideTooltip();
+        }
+
+        public void OnSubmit(BaseEventData eventData)
+        {
+            if (controller != null)
+                controller.HandleSlotActivated(slotIndex);
         }
 
         private void ShowTooltip(Vector2 screenPosition)

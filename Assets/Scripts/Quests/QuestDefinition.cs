@@ -25,11 +25,19 @@ namespace MyProject.Quests
         [SerializeField] private bool showAcceptedCueOnQuestGiver = true;
         [SerializeField] private QuestObjectiveDefinition[] objectives = Array.Empty<QuestObjectiveDefinition>();
 
+        [Header("Availability")]
+        [SerializeField] private string[] requiredCompletedQuestIds = Array.Empty<string>();
+
+        [Header("Rewards")]
+        [SerializeField] private QuestReward[] rewards = Array.Empty<QuestReward>();
+
         public string QuestId => string.IsNullOrWhiteSpace(questId) ? name : questId.Trim();
         public string Title => string.IsNullOrWhiteSpace(title) ? QuestId : title.Trim();
         public string Description => string.IsNullOrWhiteSpace(description) ? Title : description.Trim();
         public bool ShowAcceptedCueOnQuestGiver => showAcceptedCueOnQuestGiver;
         public IReadOnlyList<QuestObjectiveDefinition> Objectives => objectives ?? Array.Empty<QuestObjectiveDefinition>();
+        public IReadOnlyList<string> RequiredCompletedQuestIds => requiredCompletedQuestIds ?? Array.Empty<string>();
+        public IReadOnlyList<QuestReward> Rewards => rewards ?? Array.Empty<QuestReward>();
         public bool UsesDestinationCue
         {
             get

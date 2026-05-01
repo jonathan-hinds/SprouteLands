@@ -23,6 +23,16 @@ namespace MyProject.Quests
         {
         }
 
+        public virtual bool CanSatisfyTurnInRequirements()
+        {
+            return IsComplete;
+        }
+
+        public virtual bool TryCommitTurnInRequirements()
+        {
+            return true;
+        }
+
         protected void NotifyProgressChanged()
         {
             ProgressChanged?.Invoke();

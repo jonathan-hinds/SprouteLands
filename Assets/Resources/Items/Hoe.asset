@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c0f4af302dc5462bb0e5c0b867a9f101, type: 3}
+  m_Name: Hoe
+  m_EditorClassIdentifier: 
+  itemId: hoe
+  displayName: Hoe
+  description: A trusty starter tool for clearing stubborn weeds.
+  category: 1
+  toolKind: 1
+  icon: {fileID: 8784534135033727807, guid: 532904f0379759f4baa041e3b35bd04d, type: 3}
+  maxStackSize: 1

@@ -75,29 +75,26 @@ namespace MyProject.Items
 
         public int AddItem(ItemDefinition item, int amount)
         {
+            return AddItem(item, amount, -1, 0);
+        }
+
+        public int AddItem(ItemDefinition item, int amount, int preferredStartSlot, int preferredSlotCount)
+        {
             if (item == null || amount <= 0)
                 return 0;
 
             EnsureSlotCount();
             int remaining = amount;
+            bool hasPreferredRange = TryGetSlotRange(preferredStartSlot, preferredSlotCount, out int preferredStart, out int preferredEnd);
 
-            for (int i = 0; i < slots.Count && remaining > 0; i++)
+            if (hasPreferredRange)
             {
-                ItemStack slot = slots[i];
-                if (slot.IsEmpty || !slot.CanStack(item))
-                    continue;
-
-                remaining -= slot.Add(item, remaining);
+                remaining = AddToRange(item, remaining, preferredStart, preferredEnd, false);
+                remaining = AddToRange(item, remaining, preferredStart, preferredEnd, true);
             }
 
-            for (int i = 0; i < slots.Count && remaining > 0; i++)
-            {
-                ItemStack slot = slots[i];
-                if (!slot.IsEmpty)
-                    continue;
-
-                remaining -= slot.Add(item, remaining);
-            }
+            remaining = AddToRange(item, remaining, 0, slots.Count, false);
+            remaining = AddToRange(item, remaining, 0, slots.Count, true);
 
             int accepted = amount - remaining;
             if (accepted <= 0)
@@ -107,6 +104,24 @@ namespace MyProject.Items
             QuestManager.InstanceOrNull?.ReportItemGathered(item.ItemId, accepted);
             Changed?.Invoke();
             return accepted;
+        }
+
+        public bool IsSlotEmpty(int slotIndex)
+        {
+            EnsureSlotCount();
+            return slotIndex < 0 || slotIndex >= slots.Count || slots[slotIndex].IsEmpty;
+        }
+
+        public bool SwapSlots(int firstSlotIndex, int secondSlotIndex)
+        {
+            EnsureSlotCount();
+
+            if (!IsValidSlot(firstSlotIndex) || !IsValidSlot(secondSlotIndex) || firstSlotIndex == secondSlotIndex)
+                return false;
+
+            (slots[firstSlotIndex], slots[secondSlotIndex]) = (slots[secondSlotIndex], slots[firstSlotIndex]);
+            Changed?.Invoke();
+            return true;
         }
 
         public int GetItemCount(string itemId)
@@ -179,6 +194,44 @@ namespace MyProject.Items
 
             if (slots.Count > capacity)
                 slots.RemoveRange(capacity, slots.Count - capacity);
+        }
+
+        private int AddToRange(ItemDefinition item, int remaining, int startSlot, int endSlot, bool emptyOnly)
+        {
+            if (remaining <= 0)
+                return 0;
+
+            int start = Mathf.Clamp(startSlot, 0, slots.Count);
+            int end = Mathf.Clamp(endSlot, start, slots.Count);
+
+            for (int i = start; i < end && remaining > 0; i++)
+            {
+                ItemStack slot = slots[i];
+                if (emptyOnly != slot.IsEmpty || !slot.CanStack(item))
+                    continue;
+
+                remaining -= slot.Add(item, remaining);
+            }
+
+            return remaining;
+        }
+
+        private bool TryGetSlotRange(int startSlot, int slotCount, out int start, out int end)
+        {
+            start = 0;
+            end = 0;
+
+            if (startSlot < 0 || slotCount <= 0 || slots.Count == 0)
+                return false;
+
+            start = Mathf.Clamp(startSlot, 0, slots.Count);
+            end = Mathf.Clamp(start + slotCount, start, slots.Count);
+            return end > start;
+        }
+
+        private bool IsValidSlot(int slotIndex)
+        {
+            return slotIndex >= 0 && slotIndex < slots.Count;
         }
     }
 }

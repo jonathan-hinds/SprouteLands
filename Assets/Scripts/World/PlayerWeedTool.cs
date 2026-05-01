@@ -1,3 +1,4 @@
+using MyProject.Items;
 using MyProject.Player;
 using MyProject.UI;
 using UnityEngine;
@@ -17,6 +18,7 @@ namespace MyProject.World
         [SerializeField] private Transform interactionOrigin;
         [SerializeField] private WeedTilemap weedTilemap;
         [SerializeField] private PlayerHoeAnimator hoeAnimator;
+        [SerializeField] private PlayerToolLoadout toolLoadout;
         [SerializeField, Min(0.1f)] private float reach = 0.9f;
         [SerializeField, Min(0.05f)] private float searchRadius = 0.55f;
         [SerializeField, Min(0.01f)] private float useCooldown = 0.18f;
@@ -33,6 +35,7 @@ namespace MyProject.World
             interactionOrigin = transform;
             playerController = GetComponent<TopDownPlayerController>();
             hoeAnimator = GetComponent<PlayerHoeAnimator>();
+            toolLoadout = GetComponent<PlayerToolLoadout>();
         }
 
         private void Awake()
@@ -45,6 +48,9 @@ namespace MyProject.World
 
             if (hoeAnimator == null)
                 hoeAnimator = GetComponent<PlayerHoeAnimator>();
+
+            if (toolLoadout == null)
+                toolLoadout = GetComponent<PlayerToolLoadout>();
 
             ResolveInputAction();
         }
@@ -80,6 +86,9 @@ namespace MyProject.World
             if (dialogueUi != null && dialogueUi.IsConversationActive)
                 return;
 
+            if (!HasHoeEquipped())
+                return;
+
             TryUseHoe();
         }
 
@@ -89,6 +98,7 @@ namespace MyProject.World
             string actionName,
             WeedTilemap targetTilemap,
             PlayerHoeAnimator targetHoeAnimator,
+            PlayerToolLoadout targetToolLoadout,
             float targetReach,
             float targetSearchRadius)
         {
@@ -97,6 +107,7 @@ namespace MyProject.World
             weedActionName = string.IsNullOrWhiteSpace(actionName) ? "Attack" : actionName.Trim();
             weedTilemap = targetTilemap;
             hoeAnimator = targetHoeAnimator;
+            toolLoadout = targetToolLoadout;
             reach = Mathf.Max(0.1f, targetReach);
             searchRadius = Mathf.Max(0.05f, targetSearchRadius);
             ResolveInputAction();
@@ -141,6 +152,14 @@ namespace MyProject.World
         private void FinishHoeUse()
         {
             isUsingHoe = false;
+        }
+
+        private bool HasHoeEquipped()
+        {
+            if (toolLoadout == null)
+                toolLoadout = GetComponent<PlayerToolLoadout>();
+
+            return toolLoadout != null && toolLoadout.HasActiveTool(ToolKind.Hoe);
         }
 
         private bool WasWeedPressedThisFrame()

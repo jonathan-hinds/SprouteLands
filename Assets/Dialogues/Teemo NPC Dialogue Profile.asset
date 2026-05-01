@@ -63,5 +63,4 @@ MonoBehaviour:
     - {fileID: -1623532475584870234, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
     - {fileID: 2929524383477330425, guid: a27f7bc34e0187040806d748b8d895ff, type: 3}
   quests:
-  - {fileID: 11400000, guid: c6b6bca3dd9a4e79b7bf1bfa311e1aca, type: 2}
   - {fileID: 11400000, guid: 3c8465425816b9c4f82eaf3d55c7fea2, type: 2}

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using MyProject.Items;
 using UnityEngine;
 
 namespace MyProject.Quests
@@ -15,6 +16,7 @@ namespace MyProject.Quests
         public event Action QuestStateChanged;
         public event Action<string, int> ItemGathered;
         public event Action<string> NpcSpokenTo;
+        public event Action<ItemDefinition, int> RewardGranted;
 
         public static QuestManager Instance
         {
@@ -81,13 +83,21 @@ namespace MyProject.Quests
 
         public bool IsQuestAvailable(QuestDefinition quest)
         {
-            return quest != null && !questStates.ContainsKey(quest.QuestId);
+            return quest != null && !questStates.ContainsKey(quest.QuestId) && ArePrerequisitesMet(quest);
+        }
+
+        public bool IsQuestCompleted(string questId)
+        {
+            string normalizedQuestId = NormalizeId(questId);
+            return !string.IsNullOrEmpty(normalizedQuestId) &&
+                   questStates.TryGetValue(normalizedQuestId, out QuestState state) &&
+                   state.Status == QuestStatus.Completed;
         }
 
         public bool TryAcceptQuest(QuestDefinition quest, string giverNpcId, out QuestState state)
         {
             state = null;
-            if (quest == null || questStates.ContainsKey(quest.QuestId))
+            if (quest == null || questStates.ContainsKey(quest.QuestId) || !ArePrerequisitesMet(quest))
                 return false;
 
             state = new QuestState(quest, giverNpcId, this);
@@ -103,7 +113,11 @@ namespace MyProject.Quests
             if (state == null || state.Status != QuestStatus.ReadyToTurnIn || !state.IsTurnInNpc(npcId))
                 return false;
 
+            if (!state.TryCommitTurnInRequirements())
+                return false;
+
             state.Complete();
+            GrantRewards(quest);
             NotifyQuestStateChanged();
             return true;
         }
@@ -237,6 +251,51 @@ namespace MyProject.Quests
         private void NotifyQuestStateChanged()
         {
             QuestStateChanged?.Invoke();
+        }
+
+        private bool ArePrerequisitesMet(QuestDefinition quest)
+        {
+            IReadOnlyList<string> prerequisites = quest.RequiredCompletedQuestIds;
+            for (int i = 0; i < prerequisites.Count; i++)
+            {
+                string prerequisiteQuestId = NormalizeId(prerequisites[i]);
+                if (!string.IsNullOrEmpty(prerequisiteQuestId) && !IsQuestCompleted(prerequisiteQuestId))
+                    return false;
+            }
+
+            return true;
+        }
+
+        private void GrantRewards(QuestDefinition quest)
+        {
+            if (quest == null)
+                return;
+
+            IReadOnlyList<QuestReward> rewards = quest.Rewards;
+            for (int i = 0; i < rewards.Count; i++)
+            {
+                QuestReward reward = rewards[i];
+                if (reward == null || !reward.IsValid)
+                    continue;
+
+                int accepted = GrantReward(reward);
+                if (accepted > 0)
+                    RewardGranted?.Invoke(reward.Item, accepted);
+            }
+        }
+
+        private static int GrantReward(QuestReward reward)
+        {
+            ItemDefinition item = reward.Item;
+            if (item == null)
+                return 0;
+
+            PlayerToolLoadout loadout = PlayerToolLoadout.PlayerLoadoutOrNull;
+            if (reward.PreferToolSlot && item.Category == ItemCategory.Tool && loadout != null)
+                return loadout.AddToolReward(item, reward.Amount, reward.SelectIfTool);
+
+            Inventory inventory = Inventory.PlayerInventoryOrNull;
+            return inventory != null ? inventory.AddItem(item, reward.Amount) : 0;
         }
     }
 }

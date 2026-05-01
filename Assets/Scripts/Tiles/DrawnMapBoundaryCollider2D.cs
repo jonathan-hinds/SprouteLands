@@ -13,6 +13,7 @@ namespace MyProject.Tiles
 
         private const string BoundaryObjectName = "Map Boundary Edges";
         private static readonly string[] OldWallNames = { "Map Boundary North", "Map Boundary South", "Map Boundary East", "Map Boundary West" };
+        private readonly HashSet<Vector3Int> runtimeOccupiedCells = new();
         private int lastEditorHash;
 
         private void Awake()
@@ -51,10 +52,38 @@ namespace MyProject.Tiles
             RemoveOldBoxWalls();
 
             HashSet<Vector3Int> occupiedCells = GetOccupiedCells(tilemap);
+            foreach (Vector3Int cell in runtimeOccupiedCells)
+                occupiedCells.Add(cell);
+
             foreach (Vector3Int cell in occupiedCells)
                 AddExposedCellEdges(tilemap, edgeRoot, occupiedCells, cell);
 
+            if (Application.isPlaying)
+                Physics2D.SyncTransforms();
+
             lastEditorHash = CalculateTileHash();
+        }
+
+        public void RegisterRuntimeOccupiedCells(IEnumerable<Vector3Int> cells)
+        {
+            if (cells == null)
+                return;
+
+            bool changed = false;
+            foreach (Vector3Int cell in cells)
+                changed |= runtimeOccupiedCells.Add(cell);
+
+            if (changed)
+                Rebuild();
+        }
+
+        public void ClearRuntimeOccupiedCells()
+        {
+            if (runtimeOccupiedCells.Count == 0)
+                return;
+
+            runtimeOccupiedCells.Clear();
+            Rebuild();
         }
 
         private Tilemap GetSourceTilemap()
@@ -129,7 +158,10 @@ namespace MyProject.Tiles
         private void ClearOldColliders(GameObject edgeObject)
         {
             foreach (EdgeCollider2D edge in edgeObject.GetComponents<EdgeCollider2D>())
+            {
+                edge.enabled = false;
                 DestroyInEditMode(edge);
+            }
         }
 
         private void RemoveOldBoxWalls()
@@ -156,6 +188,12 @@ namespace MyProject.Tiles
                     if (!tilemap.HasTile(cell))
                         continue;
 
+                    hash = hash * 31 + cell.x;
+                    hash = hash * 31 + cell.y;
+                }
+
+                foreach (Vector3Int cell in runtimeOccupiedCells)
+                {
                     hash = hash * 31 + cell.x;
                     hash = hash * 31 + cell.y;
                 }
